@@ -9,13 +9,13 @@ npm install
 npm run dev
 ```
 
-Create a production build with `npm run build`. The downloadable resume at `public/resume.pdf` is generated from the confirmed portfolio details with `npm run generate:resume`.
+Create a production build with `npm run build`. The downloadable resume at `public/resume.pdf` is Elisha's supplied CV.
 
 ## Personalize
 
 - Replace the platform homepage URLs in `src/data/portfolio.js` with personal GitHub and LinkedIn profile URLs.
-- Replace `public/images/profile-placeholder.svg` with a profile photo and update its `<img>` alternative text in `src/App.jsx`.
-- Replace the illustrated project previews in `public/images/` with project screenshots.
-- Edit the resume source in `scripts/generate-resume.mjs`, then run `npm run generate:resume`.
+- Replace `public/images/elisha-lucero.png` with a profile photo and update its `<img>` alternative text in `src/App.jsx`.
+- Replace the project screenshots in `public/images/` with updated images when needed.
+- Replace `public/resume.pdf` with an updated CV when needed.
 
-The contact form validates the entered details and prepares an email draft in the visitor's email app. It does not send or store messages.
+The contact form validates the entered details and opens a prefilled Gmail draft for the visitor to review and send. It does not send or store messages. Contact details and project access links are maintained in `src/data/portfolio.js`.

@@ -1,14 +1,21 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  BriefcaseBusiness,
+  CalendarDays,
   Check,
+  Copy,
   Code2,
+  ExternalLink,
+  GraduationCap,
   Github,
   Linkedin,
+  LockKeyhole,
   MapPin,
-  PenTool,
+  Mail,
+  Phone,
   Sparkles,
 } from "lucide-react";
 import Footer from "./components/Footer.jsx";
@@ -45,17 +52,43 @@ function useTheme() {
 
 function usePortfolioObservers() {
   const [activeSection, setActiveSection] = useState("home");
+  const pendingSection = useRef(null);
+
+  const updateActiveSection = useCallback(() => {
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    if (pendingSection.current) {
+      const target = document.getElementById(pendingSection.current);
+      const atPageBottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const targetReached = target && Math.abs(target.getBoundingClientRect().top - 90) <= 40;
+      if (!targetReached && !(atPageBottom && pendingSection.current === "contact")) {
+        setActiveSection(pendingSection.current);
+        return;
+      }
+      pendingSection.current = null;
+    }
+
+    const marker = window.innerHeight * 0.35;
+    let currentSection = "home";
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= marker) {
+        currentSection = section.id;
+      } else {
+        break;
+      }
+    }
+    setActiveSection(currentSection);
+  }, []);
+
+  const navigateTo = useCallback((id) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    pendingSection.current = id;
+    setActiveSection(id);
+    target.scrollIntoView({ behavior: "smooth" });
+  }, []);
 
   useEffect(() => {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        const visibleSections = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visibleSections[0]) setActiveSection(visibleSections[0].target.id);
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.1, 0.25, 0.5] },
-    );
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
@@ -68,16 +101,25 @@ function usePortfolioObservers() {
       { rootMargin: "0px 0px -55px 0px", threshold: 0.08 },
     );
 
-    document.querySelectorAll("main section[id]").forEach((section) => sectionObserver.observe(section));
     document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+    let frame = 0;
+    const handleScroll = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(updateActiveSection);
+    };
 
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    updateActiveSection();
     return () => {
-      sectionObserver.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
       revealObserver.disconnect();
     };
-  }, []);
+  }, [updateActiveSection]);
 
-  return activeSection;
+  return { activeSection, navigateTo };
 }
 
 function Hero() {
@@ -175,9 +217,9 @@ function Hero() {
         <div className="portrait-frame">
           <div className="portrait-index">01 — A LITTLE INTRO</div>
           <img
-            src="/images/profile-placeholder.svg"
+            src="/images/elisha-lucero.png"
             className="portrait-image"
-            alt="Illustrated portrait placeholder — replace with a personal profile photo"
+            alt="Portrait of Elisha Glaikha P. Lucero"
           />
           <div className="portrait-caption">
             <span className="portrait-caption-icon"><Sparkles size={16} /></span>
@@ -190,7 +232,6 @@ function Hero() {
           <span className="floating-note-icon"><Code2 size={16} /></span>
           <span><strong>Currently learning</strong><br />Building for the web</span>
         </div>
-        <span className="hero-coordinate">10° 18&apos; N&nbsp; / &nbsp;123° 54&apos; E</span>
       </div>
       <a className="scroll-cue" href="#about" aria-label="Scroll to about">
         <span>SCROLL TO EXPLORE</span><ArrowDown size={14} aria-hidden="true" />
@@ -201,35 +242,22 @@ function Hero() {
 }
 
 function About() {
-  const facts = [
+  const highlights = [
+    { title: "Frontend interfaces", text: "Responsive layouts and clear interactions.", icon: Code2 },
+    { title: "UI/UX prototypes", text: "Wireframes and application screens in Figma.", icon: Sparkles },
+    { title: "Project coordination", text: "Organizing tasks and collaborating with a team.", icon: BriefcaseBusiness },
+    { title: "Technical documentation", text: "Requirements, workflows, and project notes.", icon: Check },
+  ];
+  const quickFacts = [
+    { icon: MapPin, label: "LOCATION", value: profile.location },
     {
-      icon: Code2,
-      eyebrow: "THE FOUNDATION",
-      title: "Education",
-      text: `${profile.education} · ${profile.school}.`,
-      note: `Expected graduation · ${profile.graduation}`,
+      icon: GraduationCap,
+      label: "EDUCATION",
+      value: profile.education,
+      detail: "Cebu Technological University – Main Campus",
     },
-    {
-      icon: PenTool,
-      eyebrow: "WHAT I ENJOY",
-      title: "Development interests",
-      text: "Building clear, responsive frontend experiences and learning how thoughtful details make software feel easier to use.",
-      note: "Frontend development · UI/UX",
-    },
-    {
-      icon: Sparkles,
-      eyebrow: "DESIGN PRACTICE",
-      title: "From idea to interface",
-      text: "Creating interface concepts, wireframes, and prototypes, then refining them with usability in mind.",
-      note: "Wireframes · Prototypes · Figma",
-    },
-    {
-      icon: Check,
-      eyebrow: "WORKING TOGETHER",
-      title: "Project experience",
-      text: "Coordinating academic project work, contributing to frontend development, and documenting requirements and workflows.",
-      note: "Teamwork · Planning · Documentation",
-    },
+    { icon: CalendarDays, label: "EXPECTED GRADUATION", value: profile.graduation },
+    { icon: Mail, label: "EMAIL", value: profile.email, href: `mailto:${profile.email}` },
   ];
 
   return (
@@ -237,47 +265,59 @@ function About() {
       <SectionTitle
         number="01"
         eyebrow="A LITTLE ABOUT ME"
-        title={<>Good work starts<br />with <span className="accent-text">curiosity.</span></>}
-        description="A student, a maker, and an enthusiastic problem-solver learning to build for people—not just screens."
+        title={<>Turning ideas into<br /><span className="accent-text">useful experiences.</span></>}
+        description="My favorite projects start with a real need and end with an interface that feels simple to use."
       />
       <div className="about-intro reveal">
-        <div className="about-lead">
-          <span className="about-monogram">EL<span>.</span></span>
-          <div className="about-lead-line" />
-          <span className="about-lead-label">THE PERSON<br />BEHIND THE PIXELS</span>
-        </div>
-        <div className="about-copy">
-          <p>
-            I&apos;m a fourth-year Information Technology student at{" "}
-            <strong>Cebu Technological University – Main Campus</strong>, based in
-            Cebu City. I&apos;m drawn to the point where purposeful design and
-            frontend development meet.
-          </p>
-          <p>
-            Through academic projects, I&apos;ve explored web interfaces and
-            prototypes while also stepping into project coordination and technical
-            documentation. I&apos;m still learning, asking questions, and
-            strengthening my craft every day.
-          </p>
-          <div className="about-meta">
-            <span><MapPin size={14} /> Cebu City, Philippines</span>
-            <span><span className="meta-divider" /> Expected graduation: {profile.graduation}</span>
+        <div className="about-story">
+          <div className="about-copy">
+            <p>
+              I&apos;m a fourth-year Information Technology student at{" "}
+              <strong>Cebu Technological University – Main Campus</strong> with a
+              growing interest in frontend development and UI/UX design.
+            </p>
+            <p>
+              In academic projects, I&apos;ve created web page layouts and application
+              prototypes, helped coordinate project tasks, and prepared system
+              requirements and workflows. I enjoy learning through collaboration
+              and making interfaces easier to understand.
+            </p>
+          </div>
+          <div className="about-highlights">
+            {highlights.map(({ title, text, icon: Icon }) => (
+              <article className="about-highlight" key={title}>
+                <span className="about-highlight-icon"><Icon size={16} aria-hidden="true" /></span>
+                <span className="about-highlight-copy">
+                  <strong>{title}</strong>
+                  <span>{text}</span>
+                </span>
+              </article>
+            ))}
           </div>
         </div>
-      </div>
-      <div className="about-facts">
-        {facts.map(({ icon: Icon, eyebrow, title, text, note }, index) => (
-          <article className={`about-fact reveal about-fact-${index + 1}`} key={title}>
-            <div className="about-fact-top">
-              <span className="fact-icon"><Icon size={18} strokeWidth={1.7} /></span>
-              <span className="fact-index">0{index + 1}</span>
-            </div>
-            <p className="eyebrow">{eyebrow}</p>
-            <h3>{title}</h3>
-            <p className="fact-description">{text}</p>
-            <span className="fact-note">{note}</span>
-          </article>
-        ))}
+        <aside className="about-quick-card" aria-labelledby="quick-facts-title">
+          <h3 id="quick-facts-title">Quick facts</h3>
+          <ul className="quick-fact-list">
+            {quickFacts.map(({ icon: Icon, label, value, detail, href }) => (
+              <li className="quick-fact" key={label}>
+                <span className="quick-fact-icon"><Icon size={17} aria-hidden="true" /></span>
+                <span className="quick-fact-copy">
+                  <span className="quick-fact-label">{label}</span>
+                  {href ? <a href={href}>{value}</a> : <strong>{value}</strong>}
+                  {detail && <span className="quick-fact-detail">{detail}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="about-availability">
+            <span className="quick-fact-icon"><BriefcaseBusiness size={17} aria-hidden="true" /></span>
+            <span className="availability-copy">
+              <span className="quick-fact-label">OJT AVAILABILITY</span>
+              <strong>Available January 2027</strong>
+            </span>
+            <span className="availability-hours">729 hours</span>
+          </div>
+        </aside>
       </div>
     </section>
   );
@@ -338,136 +378,207 @@ function Projects({ onProjectSelect }) {
 
 function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
-  const [mailto, setMailto] = useState("");
+  const [gmailDraftUrl, setGmailDraftUrl] = useState("");
+  const [copyFeedback, setCopyFeedback] = useState("");
+  const copyRequest = useRef(0);
+  const feedbackTimeout = useRef(null);
+
+  const defaultGmailUrl = createGmailComposeUrl();
+
+  useEffect(() => () => {
+    if (feedbackTimeout.current) window.clearTimeout(feedbackTimeout.current);
+  }, []);
+
+  async function copyContactDetail(value, label) {
+    const request = ++copyRequest.current;
+    let feedback;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = value;
+        temporaryInput.setAttribute("readonly", "");
+        temporaryInput.style.position = "fixed";
+        temporaryInput.style.opacity = "0";
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+        const copied = document.execCommand("copy");
+        temporaryInput.remove();
+        if (!copied) throw new Error("Copy command was not accepted.");
+      }
+      feedback = `${label} copied to clipboard.`;
+    } catch {
+      feedback = `Could not copy ${label.toLowerCase()}. Please select and copy it manually.`;
+    }
+    if (request !== copyRequest.current) return;
+    setCopyFeedback(feedback);
+    if (feedbackTimeout.current) window.clearTimeout(feedbackTimeout.current);
+    feedbackTimeout.current = window.setTimeout(() => {
+      if (request === copyRequest.current) setCopyFeedback("");
+      feedbackTimeout.current = null;
+    }, 4000);
+  }
 
   function handleChange(event) {
     setFormData((current) => ({ ...current, [event.target.name]: event.target.value }));
-    setMailto("");
+    setGmailDraftUrl("");
   }
 
   function handleSubmit(event) {
     event.preventDefault();
-    const subject = encodeURIComponent(formData.subject);
-    const body = encodeURIComponent(
-      `Hi Elisha,\n\n${formData.message}\n\n${formData.name}\n${formData.email}`,
-    );
-    setMailto(`mailto:${profile.email}?subject=${subject}&body=${body}`);
+    copyRequest.current += 1;
+    if (feedbackTimeout.current) window.clearTimeout(feedbackTimeout.current);
+    feedbackTimeout.current = null;
+    const url = createGmailComposeUrl({
+      subject: formData.subject,
+      body: `Hi Elisha,\n\n${formData.message}\n\n${formData.name}\n${formData.email}`,
+    });
+    setGmailDraftUrl(url);
+    window.open(url, "_blank", "noopener,noreferrer");
+    setCopyFeedback("Your Gmail draft is ready. Use the Open Gmail draft link below if it did not open.");
   }
 
   return (
     <section className="content-section contact-section page-width" id="contact">
-      <SectionTitle
-        number="04"
-        eyebrow="SAY HELLO"
-        title={<>Have a good one<br />in <span className="accent-text">mind?</span></>}
-        description="Always glad to connect with people who care about thoughtful design, useful technology, and learning together."
-      />
-      <div className="contact-layout">
-        <div className="contact-details reveal">
-          <p className="contact-lead">A question, an idea, or an opportunity? My inbox is open.</p>
-          <a className="email-card" href={`mailto:${profile.email}`}>
-            <span className="email-card-label">DROP ME A NOTE</span>
-            <span className="email-address">{profile.email}</span>
-            <ArrowUpRight size={19} aria-hidden="true" />
-          </a>
-          <div className="contact-social-row">
-            <span>FIND ME ELSEWHERE</span>
-            {socialLinks.map(({ name, url }) => {
-              const Icon = socialIcons[name];
-              return (
-                <a href={url} key={name} target="_blank" rel="noreferrer">
-                  <Icon size={15} aria-hidden="true" /> {name}
-                  <ArrowUpRight size={12} aria-hidden="true" />
-                </a>
-              );
-            })}
+      <div className="contact-card reveal">
+        <div className="contact-card-copy">
+          <p className="contact-badge"><Mail size={14} /> CONTACT</p>
+          <h2>Let&apos;s build something <span className="accent-text">together.</span></h2>
+          <p className="contact-lead">
+            I&apos;m currently open to OJT placements and entry-level opportunities
+            in web development and UI/UX design. If you have a role or project
+            in mind, my inbox is always open.
+          </p>
+          <div className="contact-actions">
+            <a className="button button-primary gmail-button" href={defaultGmailUrl} target="_blank" rel="noreferrer">
+              <Mail size={16} aria-hidden="true" /> Send an email
+            </a>
+            <button
+              className="button button-secondary copy-button"
+              type="button"
+              onClick={() => copyContactDetail(profile.email, "Email")}
+            >
+              <Copy size={16} aria-hidden="true" /> Copy email
+            </button>
           </div>
-          <div className="contact-location">
+          <p className="contact-mailto-option">
+            Prefer your mail app? <a href={`mailto:${profile.email}`}>Open mailto</a>
+          </p>
+          <div className="contact-open-status">
             <span className="availability-dot" />
-            <span>Based in Cebu City, Philippines</span>
+            <span>Open to OJT and entry-level opportunities</span>
           </div>
         </div>
-        <form className="contact-form reveal" onSubmit={handleSubmit}>
-          <div className="form-heading">
-            <span>WRITE A MESSAGE</span>
-            <span className="form-required">* Required</span>
+        <div className="contact-info-list">
+          <a className="contact-info-card" href={`mailto:${profile.email}`}>
+            <span className="contact-info-icon"><Mail size={19} /></span>
+            <span className="contact-info-copy">
+              <span>EMAIL</span>
+              <strong>{profile.email}</strong>
+            </span>
+            <ArrowUpRight className="contact-info-action" size={18} />
+          </a>
+          <a className="contact-info-card" href={profile.github} target="_blank" rel="noreferrer">
+            <span className="contact-info-icon"><Github size={19} /></span>
+            <span className="contact-info-copy">
+              <span>GITHUB</span>
+              <strong>Visit my GitHub profile</strong>
+            </span>
+            <ArrowUpRight className="contact-info-action" size={18} />
+          </a>
+          <div className="contact-info-card">
+            <span className="contact-info-icon"><MapPin size={19} /></span>
+            <span className="contact-info-copy">
+              <span>LOCATION</span>
+              <strong>{profile.location}</strong>
+            </span>
           </div>
-          <div className="form-field-row">
-            <label>
-              <span>Your name <i>*</i></span>
-              <input
-                autoComplete="name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="Jane Smith"
-                required
-              />
-            </label>
-            <label>
-              <span>Email address <i>*</i></span>
-              <input
-                autoComplete="email"
-                name="email"
-                type="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="jane@example.com"
-                required
-              />
-            </label>
-          </div>
-          <label>
-            <span>Subject <i>*</i></span>
-            <input
-              name="subject"
-              value={formData.subject}
-              onChange={handleChange}
-              placeholder="What would you like to talk about?"
-              required
-            />
-          </label>
-          <label>
-            <span>Your message <i>*</i></span>
-            <textarea
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              placeholder="A few words to get us started..."
-              rows="4"
-              required
-            />
-          </label>
-          {mailto ? (
-            <div className="form-feedback" role="status">
-              <p>Your message is ready. Open your email app to review and send it.</p>
-              <a className="button button-primary" href={mailto}>
-                Open email app <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            </div>
-          ) : (
-            <button type="submit" className="button button-primary form-submit">
-              Prepare email <ArrowRight size={16} aria-hidden="true" />
+          <div className="contact-info-card">
+            <a className="contact-info-icon" href={`tel:${profile.phone}`} aria-label={`Call ${profile.formattedPhone}`}>
+              <Phone size={19} />
+            </a>
+            <span className="contact-info-copy">
+              <span>PHONE</span>
+              <a href={`tel:${profile.phone}`}><strong>{profile.formattedPhone}</strong></a>
+            </span>
+            <button
+              className="contact-info-action copy-number-button"
+              type="button"
+              onClick={() => copyContactDetail(profile.phone, "Phone number")}
+              aria-label="Copy phone number"
+              title="Copy phone number"
+            >
+              <Copy size={16} />
             </button>
-          )}
-          <p className="form-disclaimer">Your message isn&apos;t sent by this site. It opens a draft in your email app for you to review.</p>
-        </form>
+          </div>
+        </div>
       </div>
+      <p className="contact-feedback" role="status" aria-live="polite">
+        {copyFeedback}
+        {gmailDraftUrl && copyFeedback.startsWith("Your Gmail draft is ready") && (
+          <> <a href={gmailDraftUrl} target="_blank" rel="noreferrer">Open Gmail draft</a></>
+        )}
+      </p>
+
+      <form className="contact-form contact-form-card reveal" onSubmit={handleSubmit}>
+        <div className="form-heading">
+          <span>WRITE A MESSAGE</span>
+          <span className="form-required">* Required</span>
+        </div>
+        <div className="form-field-row">
+          <label>
+            <span>Your name <i>*</i></span>
+            <input autoComplete="name" name="name" value={formData.name} onChange={handleChange} placeholder="Jane Smith" required />
+          </label>
+          <label>
+            <span>Email address <i>*</i></span>
+            <input autoComplete="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="jane@example.com" required />
+          </label>
+        </div>
+        <label>
+          <span>Subject <i>*</i></span>
+          <input name="subject" value={formData.subject} onChange={handleChange} placeholder="What would you like to talk about?" required />
+        </label>
+        <label>
+          <span>Your message <i>*</i></span>
+          <textarea name="message" value={formData.message} onChange={handleChange} placeholder="A few words to get us started..." rows="4" required />
+        </label>
+        <button type="submit" className="button button-primary form-submit">
+          <Mail size={16} aria-hidden="true" /> Send via Gmail <ArrowUpRight size={16} aria-hidden="true" />
+        </button>
+        <p className="form-disclaimer">This opens a prefilled Gmail draft. Review and send your message from Gmail.</p>
+      </form>
     </section>
   );
+}
+
+function createGmailComposeUrl({ subject = "", body = "" } = {}) {
+  const url = new URL("https://mail.google.com/mail/");
+  url.searchParams.set("view", "cm");
+  url.searchParams.set("fs", "1");
+  url.searchParams.set("to", profile.email);
+  if (subject) url.searchParams.set("su", subject);
+  if (body) url.searchParams.set("body", body);
+  return url.toString();
 }
 
 export default function App() {
   const [theme, toggleTheme] = useTheme();
   const [activeProject, setActiveProject] = useState(null);
-  const activeSection = usePortfolioObservers();
+  const { activeSection, navigateTo } = usePortfolioObservers();
   const closeProject = useCallback(() => setActiveProject(null), []);
 
   return (
     <div className="portfolio-shell">
       <div className="ambient ambient-one" aria-hidden="true" />
       <div className="ambient ambient-two" aria-hidden="true" />
-      <Navbar activeSection={activeSection} theme={theme} onThemeToggle={toggleTheme} />
+      <Navbar
+        activeSection={activeSection}
+        theme={theme}
+        onThemeToggle={toggleTheme}
+        onNavigate={navigateTo}
+      />
       <main>
         <Hero />
         <About />

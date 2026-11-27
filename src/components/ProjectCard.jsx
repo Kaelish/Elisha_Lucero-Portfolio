@@ -1,4 +1,4 @@
-import { ArrowUpRight, MoveUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink, LockKeyhole, MapPin, MoveUpRight } from "lucide-react";
 
 export default function ProjectCard({ project, onDetails }) {
   return (
@@ -39,6 +39,27 @@ export default function ProjectCard({ project, onDetails }) {
           >
             View details <ArrowUpRight size={15} aria-hidden="true" />
           </button>
+        </div>
+        <div className="project-location-footer">
+          <span className="project-location">
+            <MapPin size={15} aria-hidden="true" />
+            <span>{project.location}</span>
+          </span>
+          {project.accessUrl ? (
+            <a
+              className="project-access-link"
+              href={project.accessUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View live system <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          ) : (
+            <span className="project-access-pending">
+              <LockKeyhole size={14} aria-hidden="true" />
+              {project.accessStatus}
+            </span>
+          )}
         </div>
       </div>
     </article>

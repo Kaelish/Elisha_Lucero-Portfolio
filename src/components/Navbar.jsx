@@ -10,12 +10,12 @@ const links = [
   ["contact", "Contact"],
 ];
 
-export default function Navbar({ activeSection, theme, onThemeToggle }) {
+export default function Navbar({ activeSection, theme, onThemeToggle, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   function navigateTo(id) {
     setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    onNavigate(id);
   }
 
   return (
@@ -25,7 +25,10 @@ export default function Navbar({ activeSection, theme, onThemeToggle }) {
           className="brand-mark"
           href="#home"
           aria-label={`${profile.shortName}, home`}
-          onClick={() => setMenuOpen(false)}
+          onClick={() => {
+            setMenuOpen(false);
+            onNavigate("home");
+          }}
         >
           <span>EL</span>
           <span className="brand-dot" />
@@ -38,7 +41,10 @@ export default function Navbar({ activeSection, theme, onThemeToggle }) {
               className={activeSection === id ? "active" : ""}
               href={`#${id}`}
               aria-current={activeSection === id ? "location" : undefined}
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                setMenuOpen(false);
+                onNavigate(id);
+              }}
             >
               {label}
             </a>

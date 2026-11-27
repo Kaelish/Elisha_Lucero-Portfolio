@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, Check, X } from "lucide-react";
+import { ArrowUpRight, Check, ExternalLink, LockKeyhole, MapPin, X } from "lucide-react";
 
 export default function ProjectModal({ project, onClose }) {
   const closeButton = useRef(null);
@@ -88,6 +88,19 @@ export default function ProjectModal({ project, onClose }) {
                 {tag}
               </span>
             ))}
+          </div>
+          <div className="modal-project-info">
+            <p><MapPin size={15} aria-hidden="true" /> {project.location}</p>
+            {project.accessUrl ? (
+              <a className="text-link" href={project.accessUrl} target="_blank" rel="noreferrer">
+                View live system <ExternalLink size={15} aria-hidden="true" />
+              </a>
+            ) : (
+              <span className="project-access-pending">
+                <LockKeyhole size={14} aria-hidden="true" />
+                {project.accessStatus}
+              </span>
+            )}
           </div>
           <a className="text-link" href="#contact" onClick={onClose}>
             Discuss a project <ArrowUpRight size={15} aria-hidden="true" />
