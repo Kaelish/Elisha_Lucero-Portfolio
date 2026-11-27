@@ -1198,13 +1198,7 @@ textarea:focus-visible {
 .project-preview img {
   display: block;
   width: 100%;
-  aspect-ratio: 1.6;
-  object-fit: cover;
-  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.project-preview:hover img {
-  transform: scale(1.035);
+  height: auto;
 }
 
 .preview-number {
@@ -2048,10 +2042,6 @@ textarea:focus-visible {
   .projects-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
-  }
-
-  .project-preview img {
-    aspect-ratio: 1.75;
   }
 
   .project-description {
