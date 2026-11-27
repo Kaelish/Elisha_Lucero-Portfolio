@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="76" y1="15" x2="929" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#20252B"/>
+      <stop offset="1" stop-color="#14171B"/>
+    </linearGradient>
+    <linearGradient id="aura" x1="747" y1="21" x2="926" y2="431" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#88CFC0" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#88CFC0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="620" rx="22" fill="url(#bg)"/>
+  <circle cx="840" cy="43" r="212" fill="url(#aura)"/>
+  <rect x="68" y="49" width="864" height="522" rx="14" fill="#111418" stroke="#FFFFFF" stroke-opacity=".15"/>
+  <path d="M81 63h838v49H81z" fill="#191E22"/>
+  <circle cx="104" cy="87" r="5" fill="#89CFC1"/>
+  <circle cx="122" cy="87" r="5" fill="#52605D"/>
+  <circle cx="140" cy="87" r="5" fill="#52605D"/>
+  <rect x="169" y="80" width="105" height="13" rx="6" fill="#FFFFFF" fill-opacity=".08"/>
+  <rect x="790" y="76" width="99" height="20" rx="10" fill="#82C8B8" fill-opacity=".15"/>
+  <rect x="91" y="137" width="505" height="410" rx="11" fill="#181D20" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <rect x="115" y="160" width="166" height="11" rx="5.5" fill="#FFFFFF" fill-opacity=".35"/>
+  <rect x="115" y="190" width="242" height="22" rx="7" fill="#FFFFFF" fill-opacity=".86"/>
+  <rect x="116" y="234" width="455" height="1" fill="#FFFFFF" fill-opacity=".09"/>
+  <circle cx="342" cy="373" r="111" stroke="#283833" stroke-width="24"/>
+  <path d="M342 262a111 111 0 0 1 101 65" stroke="#83C9B6" stroke-width="24" stroke-linecap="round"/>
+  <path d="M443 327a111 111 0 0 1-28 126" stroke="#A3D8C8" stroke-opacity=".7" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="342" cy="373" r="78" fill="#212B29"/>
+  <path d="M342 318v58l38 23" stroke="#A2D8C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="342" cy="373" r="5" fill="#A2D8C9"/>
+  <rect x="116" y="507" width="78" height="21" rx="10.5" fill="#8DD0BD" fill-opacity=".15"/>
+  <rect x="207" y="513" width="164" height="9" rx="4.5" fill="#FFFFFF" fill-opacity=".26"/>
+  <rect x="614" y="137" width="294" height="180" rx="11" fill="#181D20" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <rect x="637" y="160" width="124" height="11" rx="5.5" fill="#FFFFFF" fill-opacity=".35"/>
+  <rect x="637" y="185" width="154" height="19" rx="6" fill="#FFFFFF" fill-opacity=".8"/>
+  <path d="M642 276c24-44 40-6 63-28s31-43 50-16 29 20 52-13 34-13 52-37" stroke="#8BD0BD" stroke-width="3" stroke-linecap="round"/>
+  <path d="M642 287h239M642 249h239M642 211h239" stroke="#FFFFFF" stroke-opacity=".07"/>
+  <circle cx="807" cy="219" r="4" fill="#B99AF3"/>
+  <rect x="614" y="335" width="294" height="212" rx="11" fill="#181D20" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <rect x="637" y="358" width="122" height="11" rx="5.5" fill="#FFFFFF" fill-opacity=".35"/>
+  <rect x="637" y="385" width="179" height="18" rx="6" fill="#FFFFFF" fill-opacity=".72"/>
+  <circle cx="650" cy="437" r="8" fill="#8CCFBD" fill-opacity=".8"/>
+  <rect x="670" y="433" width="150" height="8" rx="4" fill="#FFFFFF" fill-opacity=".36"/>
+  <circle cx="650" cy="470" r="8" fill="#B99AF3" fill-opacity=".8"/>
+  <rect x="670" y="466" width="119" height="8" rx="4" fill="#FFFFFF" fill-opacity=".36"/>
+  <circle cx="650" cy="503" r="8" fill="#D7AA7A" fill-opacity=".85"/>
+  <rect x="670" y="499" width="167" height="8" rx="4" fill="#FFFFFF" fill-opacity=".36"/>
+  <text x="74" y="600" fill="#A2D8C9" font-family="Arial, sans-serif" font-size="12" letter-spacing="3">MINDPULSE  /  WELLBEING INTERFACE CONCEPT</text>
+</svg>

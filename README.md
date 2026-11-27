@@ -1,80 +1,21 @@
+# Elisha Lucero — Portfolio
 
-<h1>Hi there, I'm Elisha Glaikha Lucero! 👋</h1>
+A responsive, single-page React portfolio built with Vite. All portfolio sections live on one page; the project case studies open in an accessible modal rather than navigating to another route.
 
-<p>
-  <strong>BS Information Technology Student | Frontend Developer | UI/UX Design Enthusiast</strong>
-</p>
+## Run locally
 
-I am an Information Technology undergraduate at Cebu Technological University – Main Campus, with an interest in frontend web development and UI/UX design. I enjoy creating user-friendly interfaces, designing application prototypes, and developing web-based systems that address real-world needs.
+```sh
+npm install
+npm run dev
+```
 
-I also have experience in project management and technical documentation through academic projects. I'm continuously learning and improving my skills while exploring new technologies and development practices.
+Create a production build with `npm run build`. The downloadable resume at `public/resume.pdf` is generated from the confirmed portfolio details with `npm run generate:resume`.
 
-📍 **Cebu City, Philippines**
+## Personalize
 
----
+- Replace the platform homepage URLs in `src/data/portfolio.js` with personal GitHub and LinkedIn profile URLs.
+- Replace `public/images/profile-placeholder.svg` with a profile photo and update its `<img>` alternative text in `src/App.jsx`.
+- Replace the illustrated project previews in `public/images/` with project screenshots.
+- Edit the resume source in `scripts/generate-resume.mjs`, then run `npm run generate:resume`.
 
-## 🚀 About Me
-
-- 🎓 **Currently:** 4th-year BS Information Technology Student
-- 💻 **Focus:** Frontend Web Development and UI/UX Design
-- 🎨 **Design:** Creating application interfaces, wireframes, and prototypes using Figma.
-- 📋 **Experience:** Frontend development, project management, system documentation, and application design.
-- 🌱 **Currently Learning:** Improving my frontend development skills and exploring new web technologies.
-- 📫 **How to reach me:** elishalucero611@gmail.com
-
----
-
-## 🛠️ Technical Skills
-
-**Frontend Development:**
-HTML • CSS • JavaScript • React
-
-**UI/UX Design:**
-Figma • Wireframing • Prototyping • User Interface Design
-
-**Programming & Databases:**
-Python (Basic) • SQL (Basic)
-
-**Tools & Platforms:**
-Git • GitHub • Visual Studio Code
-
-**Other Skills:**
-Project Management • Technical Documentation • Team Collaboration
-
----
-
-## 💻 Featured Projects
-
-### 🧠 MindPulse – AI-Based Emotional Stress Detection System Using Facial Analysis
-
-**Role:** Programmer | Frontend Development & UI/UX Design  
-**Period:** Jan 2026 – Nov 2026
-
-- Contributed to the programming and development of the system.
-- Developed and maintained web page layouts and frontend features.
-- Designed application screens and created interface prototypes.
-- Participated in reviewing and refining application features.
-- Collaborated with teammates throughout the development process.
-
-### 🪑 JKL Vince Furniture – Client Services and Inventory Management System
-
-**Role:** Project Manager | Frontend Developer | Documentation  
-**Period:** Jan 2025 – Sept 2025
-
-- Led and coordinated the development team throughout the project.
-- Contributed to frontend development by creating web page layouts and implementing interface features.
-- Designed and refined user interfaces to improve usability.
-- Prepared project documentation, including system requirements and workflows.
-- Participated in system planning and feature discussions.
-
-### 🎯 Areas of Interest
-
-- Frontend Web Development
-- UI/UX Design
-- Web Application Development
-- Software Quality and User Experience
-- Continuous Learning and Professional Growth
-
----
-
-✨ Feel free to explore my repositories and check out the projects I've been working on. I'm always open to learning, collaborating, and building something meaningful!
+The contact form validates the entered details and prepares an email draft in the visitor's email app. It does not send or store messages.

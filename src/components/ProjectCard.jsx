@@ -1,0 +1,46 @@
+import { ArrowUpRight, MoveUpRight } from "lucide-react";
+
+export default function ProjectCard({ project, onDetails }) {
+  return (
+    <article className="project-card reveal">
+      <button
+        className="project-preview"
+        type="button"
+        onClick={() => onDetails(project)}
+        aria-label={`View details for ${project.title}`}
+      >
+        <img src={project.image} alt={project.imageAlt} loading="lazy" />
+        <span className="preview-link">
+          View case study <MoveUpRight size={15} aria-hidden="true" />
+        </span>
+        <span className="preview-number">{project.number}</span>
+      </button>
+      <div className="project-card-content">
+        <div className="project-card-topline">
+          <span className="eyebrow">{project.eyebrow}</span>
+          <span className="project-index">{project.number} / 02</span>
+        </div>
+        <h3>{project.title}</h3>
+        <p className="project-subtitle">{project.subtitle}</p>
+        <p className="project-description">{project.description}</p>
+        <p className="project-role">{project.role}</p>
+        <div className="project-card-bottom">
+          <div className="tag-list">
+            {project.tags.slice(0, 3).map((tag) => (
+              <span className="tag" key={tag}>
+                {tag}
+              </span>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="text-link project-details-button"
+            onClick={() => onDetails(project)}
+          >
+            View details <ArrowUpRight size={15} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
