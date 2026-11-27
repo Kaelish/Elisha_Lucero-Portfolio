@@ -209,7 +209,7 @@ function Hero() {
               );
             })}
           </div>
-          <span className="hero-location"><MapPin size={14} aria-hidden="true" /> Cebu City, PH</span>
+          <span className="hero-location"><MapPin size={14} aria-hidden="true" /> Basak San Nicolas, Cebu City, Philippines</span>
         </div>
       </div>
 
