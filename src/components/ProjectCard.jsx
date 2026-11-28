@@ -1,6 +1,6 @@
 import { ArrowUpRight, ExternalLink, LockKeyhole, MapPin, MoveUpRight } from "lucide-react";
 
-export default function ProjectCard({ project, onDetails }) {
+export default function ProjectCard({ project, projectCount, onDetails }) {
   return (
     <article className="project-card reveal">
       <button
@@ -18,7 +18,7 @@ export default function ProjectCard({ project, onDetails }) {
       <div className="project-card-content">
         <div className="project-card-topline">
           <span className="eyebrow">{project.eyebrow}</span>
-          <span className="project-index">{project.number} / 02</span>
+          <span className="project-index">{project.number} / {String(projectCount).padStart(2, "0")}</span>
         </div>
         <h3>{project.title}</h3>
         <p className="project-subtitle">{project.subtitle}</p>

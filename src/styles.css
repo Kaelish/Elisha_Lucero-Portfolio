@@ -1150,17 +1150,72 @@ textarea:focus-visible {
   font-size: 8px;
 }
 
+.projects-carousel {
+  position: relative;
+}
+
 .projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
   gap: 16px;
+  overflow-x: auto;
+  padding: 5px 0 14px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.projects-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.projects-grid:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.projects-carousel-arrow {
+  position: absolute;
+  z-index: 2;
+  top: clamp(70px, 12vw, 120px);
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--text-strong);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+.projects-carousel-arrow:first-child {
+  left: -12px;
+}
+
+.projects-carousel-arrow:last-child {
+  right: -12px;
+}
+
+.projects-carousel-arrow:hover:not(:disabled) {
+  color: var(--accent-strong);
+  background: var(--surface-raised);
+}
+
+.projects-carousel-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .project-card {
+  flex: 0 0 min(82%, 820px);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
+  scroll-snap-align: start;
   transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
@@ -2040,8 +2095,16 @@ textarea:focus-visible {
   }
 
   .projects-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 12px;
+  }
+
+  .project-card {
+    flex-basis: 88%;
+  }
+
+  .projects-carousel-arrow {
+    width: 36px;
+    height: 36px;
   }
 
   .project-description {

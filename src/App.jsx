@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   BriefcaseBusiness,
@@ -26,7 +27,12 @@ import SectionTitle from "./components/SectionTitle.jsx";
 import SkillCard from "./components/SkillCard.jsx";
 import { profile, projects, skillGroups, socialLinks } from "./data/portfolio.js";
 
-const roles = ["BSIT Student", "Frontend Developer", "UI/UX Design Enthusiast"];
+const roles = [
+  "BSIT Student",
+  "Web Development Intern",
+  "Software Development Intern",
+  "UI/UX Design Intern",
+];
 const socialIcons = { GitHub: Github, LinkedIn: Linkedin };
 
 function useTheme() {
@@ -179,8 +185,9 @@ function Hero() {
           <span className="sr-only" aria-live="polite">{roles[roleIndex]}</span>
         </div>
         <p className="hero-intro reveal">
-          I&apos;m a fourth-year IT student who loves turning thoughtful design into
-          useful, approachable digital experiences — one detail at a time.
+          I&apos;m a fourth-year IT student seeking an OJT opportunity to apply and
+          grow my skills in frontend and backend development, UI/UX, and technical
+          documentation.
         </p>
         <div className="hero-actions reveal">
           <a className="button button-primary" href="#projects">
@@ -209,7 +216,7 @@ function Hero() {
               );
             })}
           </div>
-          <span className="hero-location"><MapPin size={14} aria-hidden="true" /> Basak San Nicolas, Cebu City, Philippines</span>
+          <span className="hero-location"><MapPin size={14} aria-hidden="true" /> {profile.location}</span>
         </div>
       </div>
 
@@ -230,7 +237,7 @@ function Hero() {
         </div>
         <div className="floating-note">
           <span className="floating-note-icon"><Code2 size={16} /></span>
-          <span><strong>Currently learning</strong><br />Building for the web</span>
+          <span><strong>OJT availability</strong><br />{profile.ojtStartDate} · {profile.ojtHours} hours</span>
         </div>
       </div>
       <a className="scroll-cue" href="#about" aria-label="Scroll to about">
@@ -243,10 +250,10 @@ function Hero() {
 
 function About() {
   const highlights = [
-    { title: "Frontend interfaces", text: "Responsive layouts and clear interactions.", icon: Code2 },
-    { title: "UI/UX prototypes", text: "Wireframes and application screens in Figma.", icon: Sparkles },
-    { title: "Project coordination", text: "Organizing tasks and collaborating with a team.", icon: BriefcaseBusiness },
-    { title: "Technical documentation", text: "Requirements, workflows, and project notes.", icon: Check },
+    { title: "Frontend & backend development", text: "Interfaces, application functionality, and database tasks.", icon: Code2 },
+    { title: "UI/UX design", text: "Figma wireframes, prototypes, and usability improvements.", icon: Sparkles },
+    { title: "Project coordination", text: "Coordinating team tasks and monitoring progress.", icon: BriefcaseBusiness },
+    { title: "Technical documentation", text: "System requirements, workflows, and project documentation.", icon: Check },
   ];
   const quickFacts = [
     { icon: MapPin, label: "LOCATION", value: profile.location },
@@ -273,14 +280,17 @@ function About() {
           <div className="about-copy">
             <p>
               I&apos;m a fourth-year Information Technology student at{" "}
-              <strong>Cebu Technological University – Main Campus</strong> with a
-              growing interest in frontend development and UI/UX design.
+              <strong>Cebu Technological University – Main Campus</strong>, seeking
+              an OJT opportunity to apply and improve my web development skills,
+              including frontend and backend development.
             </p>
             <p>
               In academic projects, I&apos;ve created web page layouts and application
-              prototypes, helped coordinate project tasks, and prepared system
-              requirements and workflows. I enjoy learning through collaboration
-              and making interfaces easier to understand.
+              prototypes, helped coordinate project tasks, participated in
+              application functionality and data management, and prepared system
+              requirements, workflows, and technical documentation. I&apos;m eager
+              to learn, contribute to a development team, and gain practical
+              experience in a professional environment.
             </p>
           </div>
           <div className="about-highlights">
@@ -313,9 +323,9 @@ function About() {
             <span className="quick-fact-icon"><BriefcaseBusiness size={17} aria-hidden="true" /></span>
             <span className="availability-copy">
               <span className="quick-fact-label">OJT AVAILABILITY</span>
-              <strong>Available January 2027</strong>
+              <strong>{profile.ojtStartDate}</strong>
             </span>
-            <span className="availability-hours">729 hours</span>
+            <span className="availability-hours">{profile.ojtHours} hours</span>
           </div>
         </aside>
       </div>
@@ -344,29 +354,97 @@ function Skills() {
       <div className="skills-footnote reveal">
         <span>HONESTLY, ALWAYS LEARNING</span>
         <span className="footnote-line" />
-        <span>Python &amp; SQL · Basic</span>
+        <span>Python · SQL · Application Logic</span>
       </div>
     </section>
   );
 }
 
 function Projects({ onProjectSelect }) {
+  const projectsTrack = useRef(null);
+  const [canScrollBack, setCanScrollBack] = useState(false);
+  const [canScrollForward, setCanScrollForward] = useState(false);
+
+  const updateScrollButtons = useCallback(() => {
+    const track = projectsTrack.current;
+    if (!track) return;
+    setCanScrollBack(track.scrollLeft > 1);
+    setCanScrollForward(track.scrollLeft + track.clientWidth < track.scrollWidth - 1);
+  }, []);
+
+  useEffect(() => {
+    const track = projectsTrack.current;
+    if (!track) return undefined;
+    updateScrollButtons();
+    track.addEventListener("scroll", updateScrollButtons, { passive: true });
+    window.addEventListener("resize", updateScrollButtons);
+    return () => {
+      track.removeEventListener("scroll", updateScrollButtons);
+      window.removeEventListener("resize", updateScrollButtons);
+    };
+  }, [updateScrollButtons]);
+
+  function scrollProjects(direction) {
+    const track = projectsTrack.current;
+    const firstCard = track?.querySelector(".project-card");
+    if (!track || !firstCard) return;
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    track.scrollBy({
+      left: direction * (firstCard.getBoundingClientRect().width + gap),
+      behavior,
+    });
+  }
+
   return (
     <section className="content-section projects-section page-width" id="projects">
       <SectionTitle
         number="03"
         eyebrow="SELECTED WORK"
         title={<>Projects with <span className="accent-text">purpose.</span></>}
-        description="Academic team projects where I explored the whole process—from an early idea to a usable interface."
+        description="Academic team projects spanning web interfaces, application functionality, data management, UI/UX, and technical documentation."
       />
       <div className="projects-heading-row reveal">
-        <p>Two collaborations, plenty of learning.</p>
-        <span>ACADEMIC PROJECTS&nbsp; · &nbsp;2025—2026</span>
+        <p>Academic projects and what I contributed.</p>
+        <span>ACADEMIC PROJECTS&nbsp; · &nbsp;2026</span>
       </div>
-      <div className="projects-grid">
-        {projects.map((project) => (
-          <ProjectCard project={project} onDetails={onProjectSelect} key={project.id} />
-        ))}
+      <div className="projects-carousel">
+        <button
+          className="projects-carousel-arrow"
+          type="button"
+          onClick={() => scrollProjects(-1)}
+          disabled={!canScrollBack}
+          aria-label="Show previous projects"
+        >
+          <ArrowLeft size={18} aria-hidden="true" />
+        </button>
+        <div
+          className="projects-grid"
+          ref={projectsTrack}
+          role="region"
+          aria-label="Project showcase"
+          tabIndex={0}
+        >
+          {projects.map((project) => (
+            <ProjectCard
+              project={project}
+              projectCount={projects.length}
+              onDetails={onProjectSelect}
+              key={project.id}
+            />
+          ))}
+        </div>
+        <button
+          className="projects-carousel-arrow"
+          type="button"
+          onClick={() => scrollProjects(1)}
+          disabled={!canScrollForward}
+          aria-label="Show next projects"
+        >
+          <ArrowRight size={18} aria-hidden="true" />
+        </button>
       </div>
       <div className="projects-note reveal">
         <span className="projects-note-mark">✳</span>
@@ -446,9 +524,9 @@ function Contact() {
           <p className="contact-badge"><Mail size={14} /> CONTACT</p>
           <h2>Let&apos;s build something <span className="accent-text">together.</span></h2>
           <p className="contact-lead">
-            I&apos;m currently open to OJT placements and entry-level opportunities
-            in web development and UI/UX design. If you have a role or project
-            in mind, my inbox is always open.
+            I&apos;m seeking an OJT placement starting {profile.ojtStartDate}, with{" "}
+            {profile.ojtHours} required hours. My preferred roles are{" "}
+            {profile.preferredPositions.join(", ")}.
           </p>
           <div className="contact-actions">
             <a className="button button-primary gmail-button" href={defaultGmailUrl} target="_blank" rel="noreferrer">
