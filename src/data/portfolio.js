@@ -81,7 +81,7 @@ export const projects = [
     imageAlt: "JKL Vince Furniture website screenshot",
     location: "JKL Vince Furniture, Brgy. Rizal, Pinamungajan, Cebu",
     accessUrl: null,
-    accessStatus: "Access pending · system still in progress",
+    accessStatus: "Source available on request",
     tags: ["React", "JavaScript", "UI design", "Project management"],
     contributions: [
       "Led and coordinated the development team and project progress.",
