@@ -73,9 +73,9 @@ export default function ProjectModal({ project, onClose }) {
         <div className="modal-languages">
           <h3>Languages</h3>
           <div className="tag-list">
-            {project.languages.map(({ name, percentage }) => (
-              <span className="tag" key={name}>
-                {name} · {percentage}
+            {project.languages.map((language) => (
+              <span className="tag" key={language}>
+                {language}
               </span>
             ))}
           </div>

@@ -27,9 +27,9 @@ export default function ProjectCard({ project, projectCount, onDetails }) {
         <div className="project-languages">
           <span className="project-languages-label">LANGUAGES</span>
           <div className="tag-list">
-            {project.languages.map(({ name, percentage }) => (
-              <span className="tag" key={name}>
-                {name} · {percentage}
+            {project.languages.map((language) => (
+              <span className="tag" key={language}>
+                {language}
               </span>
             ))}
           </div>

@@ -1344,19 +1344,25 @@ textarea:focus-visible {
 
 .project-languages {
   display: grid;
-  gap: 7px;
+  gap: 8px;
   margin: -5px 0 16px;
 }
 
 .project-languages-label {
   color: var(--muted-soft);
   font-family: "DM Mono", monospace;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.06em;
 }
 
-.project-languages .tag {
-  font-size: 9px;
+.project-languages .tag,
+.modal-languages .tag {
+  min-height: 28px;
+  padding: 0 10px;
+  color: var(--text);
+  background: var(--surface-raised);
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .project-card-bottom {
@@ -1812,7 +1818,7 @@ textarea:focus-visible {
   margin: 0;
   color: var(--text-strong);
   font-family: "Manrope", sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
 }
 
@@ -2314,14 +2320,14 @@ textarea:focus-visible {
 .preview-number { font-size: 11px; }
 .preview-link { font-size: 12px; }
 .project-card-topline .eyebrow,
-.project-index { font-size: 10px; }
-.project-subtitle { font-size: 14px; }
-.project-description { font-size: 14px; }
-.project-role { font-size: 12px; }
+.project-index { font-size: 11px; }
+.project-subtitle { font-size: 15px; }
+.project-description { font-size: 15px; }
+.project-role { font-size: 13px; }
 .project-card-bottom { flex-wrap: wrap; }
 .tag { font-size: 11px; }
 .text-link { font-size: 13px; }
-.project-details-button { font-size: 12px; }
+.project-details-button { font-size: 13px; }
 .projects-note { font-size: 13px; }
 .email-card-label,
 .contact-social-row > span { font-size: 10px; }
@@ -2342,13 +2348,13 @@ textarea:focus-visible {
 .back-to-top { font-size: 12px; }
 .footer-legal { font-size: 11px; }
 .project-modal > .eyebrow { font-size: 10px; }
-.modal-subtitle { font-size: 14px; }
-.modal-role { font-size: 11px; }
-.modal-description { font-size: 15px; }
+.modal-subtitle { font-size: 15px; }
+.modal-role { font-size: 13px; }
+.modal-description { font-size: 16px; }
 .modal-contributions h3,
-.modal-languages h3 { font-size: 16px; }
-.modal-contributions li { font-size: 14px; }
-.modal-footer .text-link { font-size: 12px; }
+.modal-languages h3 { font-size: 17px; }
+.modal-contributions li { font-size: 15px; }
+.modal-footer .text-link { font-size: 13px; }
 
 @media (max-width: 740px) {
   .nav-links > a { font-size: 15px; }
