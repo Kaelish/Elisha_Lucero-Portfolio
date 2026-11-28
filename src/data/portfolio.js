@@ -95,8 +95,7 @@ export const projects = [
     accessStatus: "Source available on request",
     languages: [
       "CSS",
-      "PHP",
-      "SCSS",
+      "PostgreSQL",
       "JavaScript",
       "HTML",
     ],
@@ -125,10 +124,9 @@ export const projects = [
     languages: [
       "TypeScript",
       "CSS",
-      "PLpgSQL",
+      "PostgreSQL",
       "Python",
       "JavaScript",
-      "PowerShell",
     ],
     tags: ["Frontend development", "UI/UX design", "Application functionality", "Teamwork"],
     contributions: [
