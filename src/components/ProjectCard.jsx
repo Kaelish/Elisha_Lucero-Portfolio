@@ -24,6 +24,16 @@ export default function ProjectCard({ project, projectCount, onDetails }) {
         <p className="project-subtitle">{project.subtitle}</p>
         <p className="project-description">{project.description}</p>
         <p className="project-role">{project.role}</p>
+        <div className="project-languages">
+          <span className="project-languages-label">LANGUAGES</span>
+          <div className="tag-list">
+            {project.languages.map(({ name, percentage }) => (
+              <span className="tag" key={name}>
+                {name} · {percentage}
+              </span>
+            ))}
+          </div>
+        </div>
         <div className="project-card-bottom">
           <div className="tag-list">
             {project.tags.slice(0, 3).map((tag) => (

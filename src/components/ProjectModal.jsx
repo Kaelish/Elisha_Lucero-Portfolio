@@ -70,6 +70,16 @@ export default function ProjectModal({ project, onClose }) {
         <p className="modal-description" id="modal-description">
           {project.description}
         </p>
+        <div className="modal-languages">
+          <h3>Languages</h3>
+          <div className="tag-list">
+            {project.languages.map(({ name, percentage }) => (
+              <span className="tag" key={name}>
+                {name} · {percentage}
+              </span>
+            ))}
+          </div>
+        </div>
         <div className="modal-contributions">
           <h3>My contributions</h3>
           <ul>

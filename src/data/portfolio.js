@@ -93,6 +93,13 @@ export const projects = [
     location: "JKL Vince Furniture, Brgy. Rizal, Pinamungajan, Cebu",
     accessUrl: null,
     accessStatus: "Source available on request",
+    languages: [
+      { name: "CSS", percentage: "33.9%" },
+      { name: "PHP", percentage: "23%" },
+      { name: "SCSS", percentage: "17.9%" },
+      { name: "JavaScript", percentage: "15.6%" },
+      { name: "HTML", percentage: "9.6%" },
+    ],
     tags: ["Frontend development", "Application functionality", "Documentation", "Team coordination"],
     contributions: [
       "Coordinated team tasks and monitored project progress.",
@@ -115,6 +122,15 @@ export const projects = [
     location: "Cebu Technological University – Main Campus",
     accessUrl: "https://mindpulse-web.pages.dev/",
     accessStatus: "Live system",
+    languages: [
+      { name: "TypeScript", percentage: "76%" },
+      { name: "CSS", percentage: "14%" },
+      { name: "PLpgSQL", percentage: "7.1%" },
+      { name: "Python", percentage: "2.1%" },
+      { name: "JavaScript", percentage: "0.5%" },
+      { name: "PowerShell", percentage: "0.2%" },
+      { name: "Other", percentage: "0.1%" },
+    ],
     tags: ["Frontend development", "UI/UX design", "Application functionality", "Teamwork"],
     contributions: [
       "Contributed to frontend development and application functionality.",

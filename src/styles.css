@@ -1342,6 +1342,23 @@ textarea:focus-visible {
   line-height: 1.55;
 }
 
+.project-languages {
+  display: grid;
+  gap: 7px;
+  margin: -5px 0 16px;
+}
+
+.project-languages-label {
+  color: var(--muted-soft);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.project-languages .tag {
+  font-size: 9px;
+}
+
 .project-card-bottom {
   display: flex;
   align-items: center;
@@ -1783,6 +1800,20 @@ textarea:focus-visible {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.85;
+}
+
+.modal-languages {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 20px;
+}
+
+.modal-languages h3 {
+  margin: 0;
+  color: var(--text-strong);
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .modal-contributions {
@@ -2314,7 +2345,8 @@ textarea:focus-visible {
 .modal-subtitle { font-size: 14px; }
 .modal-role { font-size: 11px; }
 .modal-description { font-size: 15px; }
-.modal-contributions h3 { font-size: 16px; }
+.modal-contributions h3,
+.modal-languages h3 { font-size: 16px; }
 .modal-contributions li { font-size: 14px; }
 .modal-footer .text-link { font-size: 12px; }
 
