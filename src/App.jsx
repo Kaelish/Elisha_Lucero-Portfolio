@@ -455,8 +455,6 @@ function Projects({ onProjectSelect }) {
 }
 
 function Contact() {
-  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
-  const [gmailDraftUrl, setGmailDraftUrl] = useState("");
   const [copyFeedback, setCopyFeedback] = useState("");
   const copyRequest = useRef(0);
   const feedbackTimeout = useRef(null);
@@ -496,25 +494,6 @@ function Contact() {
       if (request === copyRequest.current) setCopyFeedback("");
       feedbackTimeout.current = null;
     }, 4000);
-  }
-
-  function handleChange(event) {
-    setFormData((current) => ({ ...current, [event.target.name]: event.target.value }));
-    setGmailDraftUrl("");
-  }
-
-  function handleSubmit(event) {
-    event.preventDefault();
-    copyRequest.current += 1;
-    if (feedbackTimeout.current) window.clearTimeout(feedbackTimeout.current);
-    feedbackTimeout.current = null;
-    const url = createGmailComposeUrl({
-      subject: formData.subject,
-      body: `Hi Elisha,\n\n${formData.message}\n\n${formData.name}\n${formData.email}`,
-    });
-    setGmailDraftUrl(url);
-    window.open(url, "_blank", "noopener,noreferrer");
-    setCopyFeedback("Your Gmail draft is ready. Use the Open Gmail draft link below if it did not open.");
   }
 
   return (
@@ -594,50 +573,16 @@ function Contact() {
       </div>
       <p className="contact-feedback" role="status" aria-live="polite">
         {copyFeedback}
-        {gmailDraftUrl && copyFeedback.startsWith("Your Gmail draft is ready") && (
-          <> <a href={gmailDraftUrl} target="_blank" rel="noreferrer">Open Gmail draft</a></>
-        )}
       </p>
-
-      <form className="contact-form contact-form-card reveal" onSubmit={handleSubmit}>
-        <div className="form-heading">
-          <span>WRITE A MESSAGE</span>
-          <span className="form-required">* Required</span>
-        </div>
-        <div className="form-field-row">
-          <label>
-            <span>Your name <i>*</i></span>
-            <input autoComplete="name" name="name" value={formData.name} onChange={handleChange} placeholder="Jane Smith" required />
-          </label>
-          <label>
-            <span>Email address <i>*</i></span>
-            <input autoComplete="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="jane@example.com" required />
-          </label>
-        </div>
-        <label>
-          <span>Subject <i>*</i></span>
-          <input name="subject" value={formData.subject} onChange={handleChange} placeholder="What would you like to talk about?" required />
-        </label>
-        <label>
-          <span>Your message <i>*</i></span>
-          <textarea name="message" value={formData.message} onChange={handleChange} placeholder="A few words to get us started..." rows="4" required />
-        </label>
-        <button type="submit" className="button button-primary form-submit">
-          <Mail size={16} aria-hidden="true" /> Send via Gmail <ArrowUpRight size={16} aria-hidden="true" />
-        </button>
-        <p className="form-disclaimer">This opens a prefilled Gmail draft. Review and send your message from Gmail.</p>
-      </form>
     </section>
   );
 }
 
-function createGmailComposeUrl({ subject = "", body = "" } = {}) {
+function createGmailComposeUrl() {
   const url = new URL("https://mail.google.com/mail/");
   url.searchParams.set("view", "cm");
   url.searchParams.set("fs", "1");
   url.searchParams.set("to", profile.email);
-  if (subject) url.searchParams.set("su", subject);
-  if (body) url.searchParams.set("body", body);
   return url.toString();
 }
 
