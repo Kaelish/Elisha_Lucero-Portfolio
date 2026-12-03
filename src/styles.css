@@ -1202,19 +1202,6 @@ textarea:focus-visible {
   text-align: left;
 }
 
-.project-preview::after {
-  position: absolute;
-  inset: 40% 0 0;
-  background: rgba(12, 12, 16, 0.56);
-  content: "";
-  opacity: 0.55;
-  transition: opacity 200ms ease;
-}
-
-.project-preview:hover::after {
-  opacity: 0.86;
-}
-
 .project-preview img {
   display: block;
   width: 100%;
@@ -1239,7 +1226,10 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #fff;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-button-text);
   font-size: 10px;
   opacity: 0;
   transform: translateY(5px);
