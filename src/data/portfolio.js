@@ -15,8 +15,7 @@ export const profile = {
     "Software Development Intern",
     "UI/UX Design Intern",
   ],
-  // Replace these platform homepages with your personal profile URLs.
-  github: "https://github.com/",
+  github: "https://github.com/Kaelish",
   linkedin: "https://www.linkedin.com/",
 };
 

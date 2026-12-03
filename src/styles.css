@@ -19,6 +19,7 @@
   --line-strong: rgba(235, 231, 244, 0.17);
   --accent: #c4a4ff;
   --accent-strong: #d3baff;
+  --accent-button-text: #101014;
   --accent-wash: rgba(176, 138, 241, 0.11);
   --green: #9ad0bd;
   --header: rgba(16, 16, 20, 0.82);
@@ -43,6 +44,7 @@
   --line-strong: rgba(52, 43, 64, 0.18);
   --accent: #7754b3;
   --accent-strong: #5e4098;
+  --accent-button-text: #fff;
   --accent-wash: rgba(119, 84, 179, 0.1);
   --green: #427d69;
   --header: rgba(245, 243, 248, 0.84);
@@ -61,9 +63,7 @@ body {
   min-width: 320px;
   margin: 0;
   color: var(--text);
-  background:
-    radial-gradient(ellipse at 86% 3%, rgba(107, 71, 151, 0.07), transparent 34rem),
-    var(--page);
+  background: var(--page);
   transition: background-color 220ms ease, color 220ms ease;
 }
 
@@ -131,28 +131,7 @@ textarea:focus-visible {
 }
 
 .ambient {
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  filter: blur(1px);
-}
-
-.ambient-one {
-  top: 255px;
-  right: -200px;
-  width: 540px;
-  height: 540px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(134, 97, 190, 0.105), transparent 68%);
-}
-
-.ambient-two {
-  top: 1850px;
-  left: -310px;
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(85, 67, 117, 0.08), transparent 70%);
+  display: none;
 }
 
 /* Navigation */
@@ -540,14 +519,6 @@ textarea:focus-visible {
   isolation: isolate;
 }
 
-.portrait-frame::after {
-  position: absolute;
-  z-index: -1;
-  inset: 44% 0 0;
-  background: linear-gradient(180deg, transparent, rgba(15, 13, 19, 0.7));
-  content: "";
-}
-
 .portrait-image {
   display: block;
   width: 100%;
@@ -850,9 +821,7 @@ textarea:focus-visible {
   padding: 26px;
   border: 1px solid var(--line-strong);
   border-radius: 17px;
-  background:
-    radial-gradient(ellipse at 100% 0, var(--accent-wash), transparent 58%),
-    var(--surface-raised);
+  background: var(--surface-raised);
   box-shadow: var(--shadow);
 }
 
@@ -995,9 +964,7 @@ textarea:focus-visible {
   padding: 22px;
   border: 1px solid var(--line);
   border-radius: 15px;
-  background:
-    radial-gradient(ellipse at 0 0, var(--accent-wash), transparent 44%),
-    var(--surface);
+  background: var(--surface);
   transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
@@ -1025,15 +992,15 @@ textarea:focus-visible {
   place-items: center;
   border: 0;
   border-radius: 13px;
-  background: linear-gradient(140deg, #7838f8, #a24cff 62%, #33bfe5);
-  color: #fff;
-  box-shadow: 0 8px 20px rgba(131, 76, 222, 0.24);
+  background: var(--accent);
+  color: var(--accent-button-text);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
   transition: transform 200ms ease, box-shadow 200ms ease;
 }
 
 .skill-card:hover .skill-icon {
   transform: translateY(-2px) rotate(-4deg);
-  box-shadow: 0 12px 25px rgba(131, 76, 222, 0.32);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.16);
 }
 
 .skill-card-heading-copy {
@@ -1238,7 +1205,7 @@ textarea:focus-visible {
 .project-preview::after {
   position: absolute;
   inset: 40% 0 0;
-  background: linear-gradient(180deg, transparent, rgba(12, 12, 16, 0.56));
+  background: rgba(12, 12, 16, 0.56);
   content: "";
   opacity: 0.55;
   transition: opacity 200ms ease;
@@ -2235,19 +2202,191 @@ textarea:focus-visible {
   .project-details-button { font-size: 12px; }
 }
 
+/* GitHub repositories */
+.repositories-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.repository-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 7px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--accent-strong);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.repositories-heading h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(29px, 4vw, 38px);
+  letter-spacing: -0.05em;
+}
+
+.repositories-description {
+  max-width: 580px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.repository-profile-link {
+  flex: 0 0 auto;
+  min-height: 45px;
+}
+
+.repositories-count,
+.repositories-status {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.repositories-status {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.repositories-error p {
+  margin: 0 0 10px;
+}
+
+.repository-list {
+  display: grid;
+  max-height: 640px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  overflow-y: auto;
+  padding: 4px 8px 12px 4px;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.repository-card {
+  display: flex;
+  min-width: 0;
+  min-height: 200px;
+  flex-direction: column;
+  padding: 17px;
+  border: 1px solid var(--line-strong);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--line);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.repository-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.repository-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.repository-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+}
+
+.repository-open-link {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.repository-open-link:hover {
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+}
+
+.repository-card h3 {
+  margin: 12px 0 6px;
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.repository-card h3 a {
+  color: var(--text-strong);
+}
+
+.repository-card h3 a:hover {
+  color: var(--accent-strong);
+}
+
+.repository-description {
+  display: -webkit-box;
+  margin: 0 0 14px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.repository-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.repository-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.repository-meta svg {
+  color: var(--accent-strong);
+}
+
+.repository-meta .repository-language {
+  color: var(--text);
+}
+
 /* Contact card and project availability */
 .contact-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(340px, 0.88fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(32px, 6vw, 80px);
-  align-items: center;
+  align-items: start;
   padding: clamp(28px, 5vw, 60px);
   border: 1px solid var(--line-strong);
   border-radius: 24px;
-  background:
-    radial-gradient(ellipse at 100% 0, var(--accent-wash), transparent 42%),
-    radial-gradient(ellipse at 0 100%, color-mix(in srgb, var(--green) 11%, transparent), transparent 42%),
-    var(--surface-raised);
+  background: var(--surface-raised);
   box-shadow: var(--shadow);
 }
 
@@ -2282,13 +2421,7 @@ textarea:focus-visible {
 }
 
 .contact-card-copy h2 .accent-text {
-  background: linear-gradient(100deg, #a484ff 0%, #7a57ed 52%, #48b9d1 100%);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-:root[data-theme="light"] .contact-card-copy h2 .accent-text {
-  background-image: linear-gradient(100deg, #704be7 0%, #7754b3 58%, #208ba3 100%);
+  color: var(--accent-strong);
 }
 
 .contact-card-copy .contact-lead {
@@ -2317,16 +2450,16 @@ textarea:focus-visible {
 }
 
 .gmail-button {
-  border: 0;
-  background: linear-gradient(100deg, #7148f4, #9845e9 62%, #20b4d2);
-  color: #fff;
-  box-shadow: 0 9px 23px rgba(111, 72, 235, 0.23);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-button-text);
+  box-shadow: none;
 }
 
 .gmail-button:hover {
-  border: 0;
-  background: linear-gradient(100deg, #6240df, #843ad5 62%, #139bb9);
-  box-shadow: 0 11px 27px rgba(111, 72, 235, 0.32);
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  box-shadow: none;
 }
 
 .contact-actions .copy-button {
@@ -2340,13 +2473,6 @@ textarea:focus-visible {
   background: var(--accent-wash);
 }
 
-.contact-mailto-option {
-  margin: 17px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.contact-mailto-option a,
 .contact-feedback a {
   color: var(--accent-strong);
   font-weight: 600;
@@ -2372,19 +2498,23 @@ textarea:focus-visible {
 
 .contact-info-list {
   display: grid;
-  gap: 13px;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-strong);
 }
 
 .contact-info-card {
   display: flex;
   min-width: 0;
-  min-height: 82px;
+  min-height: 72px;
   align-items: center;
-  gap: 16px;
-  padding: 15px 17px;
+  gap: 11px;
+  padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 17px;
-  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  border-radius: 14px;
+  background: var(--surface);
   transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
@@ -2396,11 +2526,11 @@ a.contact-info-card:hover {
 
 .contact-info-icon {
   display: grid;
-  width: 49px;
-  height: 49px;
-  flex: 0 0 49px;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
   place-items: center;
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--accent-wash);
   color: var(--accent-strong);
 }
@@ -2436,6 +2566,81 @@ a.contact-info-card:hover {
 .contact-info-action {
   flex: 0 0 auto;
   color: var(--muted-soft);
+}
+
+.contact-message-form {
+  display: grid;
+  gap: 15px;
+  padding: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+.contact-message-form label {
+  display: grid;
+  gap: 7px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.contact-message-form input,
+.contact-message-form textarea {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface-raised);
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 14px;
+}
+
+.contact-message-form input {
+  min-height: 45px;
+  padding: 0 12px;
+}
+
+.contact-message-form textarea {
+  min-height: 120px;
+  padding: 11px 12px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.contact-message-form input::placeholder,
+.contact-message-form textarea::placeholder {
+  color: var(--muted-soft);
+  opacity: 1;
+}
+
+.contact-message-form input:focus,
+.contact-message-form textarea:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent-wash);
+}
+
+.contact-submit {
+  width: 100%;
+  min-height: 46px;
+  justify-content: center;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-button-text);
+}
+
+.contact-submit:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+
+.contact-form-note {
+  margin: -5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+  text-align: center;
 }
 
 .copy-number-button {
@@ -2543,6 +2748,16 @@ a.contact-info-card:hover {
 }
 
 @media (max-width: 740px) {
+  .repositories-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .repository-list {
+    max-height: 580px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .contact-card {
     grid-template-columns: minmax(0, 1fr);
     gap: 30px;
@@ -2562,6 +2777,10 @@ a.contact-info-card:hover {
     min-height: 76px;
     gap: 12px;
     padding: 12px;
+  }
+
+  .contact-info-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .contact-info-icon {
@@ -2592,6 +2811,10 @@ a.contact-info-card:hover {
 }
 
 @media (max-width: 420px) {
+  .repository-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .contact-card {
     padding: 23px 16px;
   }
@@ -2613,5 +2836,13 @@ a.contact-info-card:hover {
 
   .contact-info-copy > span {
     font-size: 10px;
+  }
+
+  .contact-message-form {
+    padding: 17px 14px;
+  }
+
+  .contact-info-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

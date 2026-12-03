@@ -23,6 +23,7 @@ import Footer from "./components/Footer.jsx";
 import Navbar from "./components/Navbar.jsx";
 import ProjectCard from "./components/ProjectCard.jsx";
 import ProjectModal from "./components/ProjectModal.jsx";
+import RepositoryShowcase from "./components/RepositoryShowcase.jsx";
 import SectionTitle from "./components/SectionTitle.jsx";
 import SkillCard from "./components/SkillCard.jsx";
 import { profile, projects, skillGroups, socialLinks } from "./data/portfolio.js";
@@ -224,7 +225,7 @@ function Hero() {
         <div className="portrait-frame">
           <div className="portrait-index">01 — A LITTLE INTRO</div>
           <img
-            src="/images/elisha-lucero.png"
+            src="/images/Formal-Picture.jpg"
             className="portrait-image"
             alt="Portrait of Elisha Glaikha P. Lucero"
           />
@@ -455,6 +456,7 @@ function Projects({ onProjectSelect }) {
 }
 
 function Contact() {
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [copyFeedback, setCopyFeedback] = useState("");
   const copyRequest = useRef(0);
   const feedbackTimeout = useRef(null);
@@ -496,6 +498,19 @@ function Contact() {
     }, 4000);
   }
 
+  function handleContactSubmit(event) {
+    event.preventDefault();
+    const subject = `Portfolio inquiry from ${formData.name.trim()}`;
+    const body = [
+      `Name: ${formData.name.trim()}`,
+      `Email: ${formData.email.trim()}`,
+      "",
+      formData.message.trim(),
+    ].join("\n");
+    const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoUrl;
+  }
+
   return (
     <section className="content-section contact-section page-width" id="contact">
       <div className="contact-card reveal">
@@ -519,14 +534,55 @@ function Contact() {
               <Copy size={16} aria-hidden="true" /> Copy email
             </button>
           </div>
-          <p className="contact-mailto-option">
-            Prefer your mail app? <a href={`mailto:${profile.email}`}>Open mailto</a>
-          </p>
           <div className="contact-open-status">
             <span className="availability-dot" />
             <span>Open to OJT and entry-level opportunities</span>
           </div>
         </div>
+
+        <form className="contact-message-form" onSubmit={handleContactSubmit}>
+          <label>
+            <span>Name</span>
+            <input
+              autoComplete="name"
+              name="name"
+              value={formData.name}
+              onChange={(event) => setFormData((current) => ({ ...current, name: event.target.value }))}
+              placeholder="Your name"
+              required
+            />
+          </label>
+          <label>
+            <span>Email</span>
+            <input
+              autoComplete="email"
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={(event) => setFormData((current) => ({ ...current, email: event.target.value }))}
+              placeholder="you@example.com"
+              required
+            />
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea
+              name="message"
+              value={formData.message}
+              onChange={(event) => setFormData((current) => ({ ...current, message: event.target.value }))}
+              placeholder="Tell me about the role or project..."
+              rows="4"
+              required
+            />
+          </label>
+          <button type="submit" className="button button-primary contact-submit">
+            <Mail size={16} aria-hidden="true" /> Send message <ArrowUpRight size={16} aria-hidden="true" />
+          </button>
+          <p className="contact-form-note">
+            This opens an email draft addressed to me. Review and send it from your email app.
+          </p>
+        </form>
+
         <div className="contact-info-list">
           <a className="contact-info-card" href={`mailto:${profile.email}`}>
             <span className="contact-info-icon"><Mail size={19} /></span>
@@ -607,6 +663,7 @@ export default function App() {
         <About />
         <Skills />
         <Projects onProjectSelect={setActiveProject} />
+        <RepositoryShowcase />
         <Contact />
       </main>
       <Footer />
