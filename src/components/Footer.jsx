@@ -9,8 +9,7 @@ export default function Footer() {
       <div className="footer-inner">
         <a className="footer-brand" href="#home">
           <span className="brand-mark footer-mark">
-            <span>EL</span>
-            <span className="brand-dot" />
+            <img src="/images/My_Logo.png" alt="" aria-hidden="true" />
           </span>
           <span>
             <strong>{profile.shortName}</strong>

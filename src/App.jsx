@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   BriefcaseBusiness,
@@ -362,42 +361,10 @@ function Skills() {
 }
 
 function Projects({ onProjectSelect }) {
-  const projectsTrack = useRef(null);
-  const [canScrollBack, setCanScrollBack] = useState(false);
-  const [canScrollForward, setCanScrollForward] = useState(false);
-
-  const updateScrollButtons = useCallback(() => {
-    const track = projectsTrack.current;
-    if (!track) return;
-    setCanScrollBack(track.scrollLeft > 1);
-    setCanScrollForward(track.scrollLeft + track.clientWidth < track.scrollWidth - 1);
-  }, []);
-
-  useEffect(() => {
-    const track = projectsTrack.current;
-    if (!track) return undefined;
-    updateScrollButtons();
-    track.addEventListener("scroll", updateScrollButtons, { passive: true });
-    window.addEventListener("resize", updateScrollButtons);
-    return () => {
-      track.removeEventListener("scroll", updateScrollButtons);
-      window.removeEventListener("resize", updateScrollButtons);
-    };
-  }, [updateScrollButtons]);
-
-  function scrollProjects(direction) {
-    const track = projectsTrack.current;
-    const firstCard = track?.querySelector(".project-card");
-    if (!track || !firstCard) return;
-    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
-    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "auto"
-      : "smooth";
-    track.scrollBy({
-      left: direction * (firstCard.getBoundingClientRect().width + gap),
-      behavior,
-    });
-  }
+  const columns = [[], []];
+  projects.forEach((project, index) => {
+    columns[index % 2].push({ project, position: Math.floor(index / 2) });
+  });
 
   return (
     <section className="content-section projects-section page-width" id="projects">
@@ -411,41 +378,22 @@ function Projects({ onProjectSelect }) {
         <p>Academic projects and what I contributed.</p>
         <span>ACADEMIC PROJECTS&nbsp; · &nbsp;2026</span>
       </div>
-      <div className="projects-carousel">
-        <button
-          className="projects-carousel-arrow"
-          type="button"
-          onClick={() => scrollProjects(-1)}
-          disabled={!canScrollBack}
-          aria-label="Show previous projects"
-        >
-          <ArrowLeft size={18} aria-hidden="true" />
-        </button>
-        <div
-          className="projects-grid"
-          ref={projectsTrack}
-          role="region"
-          aria-label="Project showcase"
-          tabIndex={0}
-        >
-          {projects.map((project) => (
-            <ProjectCard
-              project={project}
-              projectCount={projects.length}
-              onDetails={onProjectSelect}
-              key={project.id}
-            />
-          ))}
-        </div>
-        <button
-          className="projects-carousel-arrow"
-          type="button"
-          onClick={() => scrollProjects(1)}
-          disabled={!canScrollForward}
-          aria-label="Show next projects"
-        >
-          <ArrowRight size={18} aria-hidden="true" />
-        </button>
+      <div className="projects-bento" role="region" aria-label="Project showcase">
+        {columns.map((column, columnIndex) => (
+          <div className="projects-column" key={`column-${columnIndex}`}>
+            {column.map(({ project, position }) => {
+              const isShort = columnIndex === 0 ? position % 2 === 0 : position % 2 === 1;
+              return (
+                <ProjectCard
+                  project={project}
+                  variant={isShort ? "short" : "tall"}
+                  onDetails={onProjectSelect}
+                  key={project.id}
+                />
+              );
+            })}
+          </div>
+        ))}
       </div>
       <div className="projects-note reveal">
         <span className="projects-note-mark">✳</span>

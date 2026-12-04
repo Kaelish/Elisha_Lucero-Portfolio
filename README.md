@@ -18,4 +18,4 @@ Create a production build with `npm run build`. The downloadable resume at `publ
 - Replace the project screenshots in `public/images/` with updated images when needed.
 - Replace `public/resume.pdf` with an updated CV when needed.
 
-The contact form opens a prefilled email draft addressed to Elisha. Visitors review and send it from their own email app; the site does not send or store messages. The repositories section loads public repositories from the GitHub API for the configured username. Contact details and project access links are maintained in `src/data/portfolio.js`.
+The contact form opens a prefilled email draft addressed to Elisha. Visitors review and send it from their own email app; the site does not send or store messages. The repositories section is curated from the `repositories` list in `src/data/portfolio.js`. Contact details and project access links are also maintained there.

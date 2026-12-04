@@ -31,8 +31,7 @@ export default function Navbar({ activeSection, theme, onThemeToggle, onNavigate
             onNavigate("home");
           }}
         >
-          <span>EL</span>
-          <span className="brand-dot" />
+          <img src="/images/My_Logo.png" alt="" aria-hidden="true" />
         </a>
 
         <div className={`nav-links${menuOpen ? " is-open" : ""}`} id="mobile-navigation">

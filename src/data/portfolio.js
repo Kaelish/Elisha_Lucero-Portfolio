@@ -137,6 +137,42 @@ export const projects = [
   },
 ];
 
+export const repositories = [
+  {
+    name: "Velmore",
+    url: "https://github.com/Kaelish/Velmore",
+    description:
+      "A Django web application for Velmore Arts & Printing Services with PostgreSQL, user authentication, an admin dashboard, chat, and inventory management.",
+    languages: ["Python", "Django", "PostgreSQL", "JavaScript"],
+  },
+  {
+    name: "JKL",
+    url: "https://github.com/Kaelish/JKL",
+    description: "Project source code and files available on GitHub.",
+    languages: [],
+  },
+  {
+    name: "MultiCoop",
+    url: "https://github.com/Kaelish/MultiCoop",
+    description: "Project source code and files available on GitHub.",
+    languages: [],
+  },
+  {
+    name: "Printing_Services",
+    url: "https://github.com/Kaelish/Printing_Services",
+    description:
+      "A web-based printing services management system for online print orders, file uploads, product selection, and order tracking.",
+    languages: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
+  },
+  {
+    name: "Elisha_Lucero-Portfolio",
+    url: "https://github.com/Kaelish/Elisha_Lucero-Portfolio",
+    description:
+      "The source code for this portfolio website, built with React and Vite.",
+    languages: ["React", "JavaScript", "CSS", "HTML"],
+  },
+];
+
 export const socialLinks = [
   { name: "GitHub", url: profile.github },
   { name: "LinkedIn", url: profile.linkedin },

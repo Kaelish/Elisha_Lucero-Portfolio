@@ -156,10 +156,11 @@ textarea:focus-visible {
 .brand-mark {
   display: inline-flex;
   position: relative;
-  width: 40px;
+  width: auto;
   height: 40px;
   align-items: center;
   justify-content: center;
+  padding: 0 7px;
   border: 1px solid var(--line-strong);
   border-radius: 12px;
   color: var(--text-strong);
@@ -168,6 +169,13 @@ textarea:focus-visible {
   font-weight: 800;
   letter-spacing: -0.07em;
   transition: border-color 180ms ease, background 180ms ease;
+}
+
+.brand-mark img {
+  display: block;
+  width: auto;
+  height: 26px;
+  object-fit: contain;
 }
 
 .brand-mark:hover {
@@ -1115,73 +1123,40 @@ textarea:focus-visible {
   font-size: 8px;
 }
 
-.projects-carousel {
-  position: relative;
-}
-
-.projects-grid {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  padding: 5px 0 14px;
-  scroll-behavior: smooth;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-
-.projects-grid::-webkit-scrollbar {
-  display: none;
-}
-
-.projects-grid:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.projects-carousel-arrow {
-  position: absolute;
-  z-index: 2;
-  top: clamp(70px, 12vw, 120px);
+.projects-bento {
   display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  color: var(--text-strong);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
-  cursor: pointer;
-  transition: background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
 }
 
-.projects-carousel-arrow:first-child {
-  left: -12px;
-}
-
-.projects-carousel-arrow:last-child {
-  right: -12px;
-}
-
-.projects-carousel-arrow:hover:not(:disabled) {
-  color: var(--accent-strong);
-  background: var(--surface-raised);
-}
-
-.projects-carousel-arrow:disabled {
-  opacity: 0.35;
-  cursor: default;
+.projects-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .project-card {
-  flex: 0 0 min(82%, 820px);
+  display: block;
+  width: 100%;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
-  scroll-snap-align: start;
   transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.project-card--short .project-preview img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project-card--tall .project-preview img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .project-card:hover {
@@ -1206,16 +1181,6 @@ textarea:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.preview-number {
-  position: absolute;
-  z-index: 1;
-  top: 16px;
-  left: 18px;
-  color: rgba(255, 255, 255, 0.75);
-  font-family: "DM Mono", monospace;
-  font-size: 9px;
 }
 
 .preview-link {
@@ -1254,14 +1219,9 @@ textarea:focus-visible {
   margin-bottom: 11px;
 }
 
-.project-card-topline .eyebrow,
-.project-index {
+.project-card-topline .eyebrow {
   color: var(--muted-soft);
   font-size: 8px;
-}
-
-.project-index {
-  font-family: "DM Mono", monospace;
 }
 
 .project-card h3 {
@@ -1514,7 +1474,7 @@ textarea:focus-visible {
 }
 
 .footer-mark {
-  flex: 0 0 40px;
+  flex: 0 0 auto;
 }
 
 .footer-brand > span:last-child {
@@ -1972,17 +1932,13 @@ textarea:focus-visible {
     line-height: 1.65;
   }
 
-  .projects-grid {
-    gap: 12px;
+  .projects-bento {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .project-card {
-    flex-basis: 88%;
-  }
-
-  .projects-carousel-arrow {
-    width: 36px;
-    height: 36px;
+  .project-card--short .project-preview img,
+  .project-card--tall .project-preview img {
+    aspect-ratio: 16 / 9;
   }
 
   .project-description {
@@ -2146,10 +2102,8 @@ textarea:focus-visible {
 .skills-footnote { font-size: 10px; }
 .projects-heading-row p { font-size: 14px; }
 .projects-heading-row > span { font-size: 10px; }
-.preview-number { font-size: 11px; }
 .preview-link { font-size: 12px; }
-.project-card-topline .eyebrow,
-.project-index { font-size: 11px; }
+.project-card-topline .eyebrow { font-size: 11px; }
 .project-subtitle { font-size: 15px; }
 .project-description { font-size: 15px; }
 .project-role { font-size: 13px; }
@@ -2257,14 +2211,8 @@ textarea:focus-visible {
 
 .repository-list {
   display: grid;
-  max-height: 640px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  overflow-y: auto;
-  padding: 4px 8px 12px 4px;
-  overscroll-behavior: contain;
-  scrollbar-color: var(--line-strong) transparent;
-  scrollbar-width: thin;
 }
 
 .repository-card {
