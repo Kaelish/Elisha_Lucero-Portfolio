@@ -1148,18 +1148,6 @@ textarea:focus-visible {
   transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
-.project-card--short .project-preview img {
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.project-card--tall .project-preview img {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: top center;
-}
-
 .project-card:hover {
   transform: translateY(-5px);
   border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
@@ -1939,11 +1927,6 @@ textarea:focus-visible {
 
   .projects-column {
     gap: 10px;
-  }
-
-  .project-card--short .project-preview img,
-  .project-card--tall .project-preview img {
-    aspect-ratio: 16 / 10;
   }
 
   .project-card-content {
