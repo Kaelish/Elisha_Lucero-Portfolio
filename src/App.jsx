@@ -222,7 +222,6 @@ function Hero() {
 
       <div className="hero-visual reveal">
         <div className="portrait-frame">
-          <div className="portrait-index">01 — A LITTLE INTRO</div>
           <img
             src="/images/Formal-Picture.jpg"
             className="portrait-image"
@@ -361,11 +360,6 @@ function Skills() {
 }
 
 function Projects({ onProjectSelect }) {
-  const columns = [[], []];
-  projects.forEach((project, index) => {
-    columns[index % 2].push({ project, position: Math.floor(index / 2) });
-  });
-
   return (
     <section className="content-section projects-section page-width" id="projects">
       <SectionTitle
@@ -378,21 +372,14 @@ function Projects({ onProjectSelect }) {
         <p>Academic projects and what I contributed.</p>
         <span>ACADEMIC PROJECTS&nbsp; · &nbsp;2026</span>
       </div>
-      <div className="projects-bento" role="region" aria-label="Project showcase">
-        {columns.map((column, columnIndex) => (
-          <div className="projects-column" key={`column-${columnIndex}`}>
-            {column.map(({ project, position }) => {
-              const isShort = columnIndex === 0 ? position % 2 === 0 : position % 2 === 1;
-              return (
-                <ProjectCard
-                  project={project}
-                  variant={isShort ? "short" : "tall"}
-                  onDetails={onProjectSelect}
-                  key={project.id}
-                />
-              );
-            })}
-          </div>
+      <div className="projects-grid" role="region" aria-label="Project showcase">
+        {projects.map((project) => (
+          <ProjectCard
+            project={project}
+            projectCount={projects.length}
+            onDetails={onProjectSelect}
+            key={project.id}
+          />
         ))}
       </div>
       <div className="projects-note reveal">
