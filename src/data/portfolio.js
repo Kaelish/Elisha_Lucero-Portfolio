@@ -172,7 +172,7 @@ export const projects = [
     location: "MultiCoop Cooperative",
     accessUrl: null,
     accessStatus: "Source available on request",
-    languages: ["Prototype", "UI/UX Design"],
+    languages: ["HTML", "C#", "PLpgSQL"],
     tags: ["Prototyping", "UI/UX design", "Use case documentation", "Fingerprint authentication"],
     contributions: [
       "Designed and built the working prototype for the member profiling and loan management system.",
