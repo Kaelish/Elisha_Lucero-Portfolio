@@ -135,6 +135,52 @@ export const projects = [
       "Assisted in reviewing system functionality and improving usability.",
     ],
   },
+  {
+    id: "velmore",
+    number: "03",
+    eyebrow: "CLIENT PROJECT · 2026",
+    title: "Velmore Arts & Printing Services",
+    subtitle: "Order & Production Management System",
+    role: "Programmer · User Accounts & Receipts · 2026",
+    description:
+      "An online order and production management system for a printing business, centralizing pre-orders, custom bookings, inventory, production workflow, payments, receipts, and customer communication with an AI-powered chatbot.",
+    image: "/images/velmore-screenshot.png",
+    imageAlt: "Velmore Arts & Printing Services website screenshot",
+    location: "Velmore Arts & Printing Services",
+    accessUrl: null,
+    accessStatus: "Source available on request",
+    languages: ["Python", "Django", "PostgreSQL", "JavaScript"],
+    tags: ["Backend development", "Application functionality", "Database management", "Documentation"],
+    contributions: [
+      "Developed the User Accounts Management module with login and authentication, role-based access control, and account profiles.",
+      "Built the Receipt Generation module for completed bookings, including viewable and downloadable receipts.",
+      "Implemented automatic receipt redirection for pre-orders converted into bookings.",
+      "Contributed to system requirements, modules, and technical documentation.",
+    ],
+  },
+  {
+    id: "multicoop",
+    number: "04",
+    eyebrow: "ACADEMIC PROJECT · 2026",
+    title: "MultiCoop",
+    subtitle: "Member Profiling & Loan Management System",
+    role: "Prototype · UI/UX · Documentation · 2026",
+    description:
+      "A member profiling system for a cooperative that manages fingerprint-based registration and login, loan requests, admin approvals, loan payments, and complete loan history.",
+    image: "/images/multicoop-screenshot.png",
+    imageAlt: "MultiCoop login page screenshot",
+    location: "MultiCoop Cooperative",
+    accessUrl: null,
+    accessStatus: "Prototype · source on request",
+    languages: ["Prototype", "UI/UX Design"],
+    tags: ["Prototyping", "UI/UX design", "Use case documentation", "Fingerprint authentication"],
+    contributions: [
+      "Designed and built the working prototype for the member profiling and loan management system.",
+      "Contributed to the use case narrative and system flow documentation.",
+      "Prototyped fingerprint-based registration and login screens.",
+      "Mapped member, loan, and payment flows into interactive screens.",
+    ],
+  },
 ];
 
 export const repositories = [
