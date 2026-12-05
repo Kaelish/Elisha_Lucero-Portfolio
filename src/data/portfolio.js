@@ -171,7 +171,7 @@ export const projects = [
     imageAlt: "MultiCoop login page screenshot",
     location: "MultiCoop Cooperative",
     accessUrl: null,
-    accessStatus: "Prototype · source on request",
+    accessStatus: "Source available on request",
     languages: ["Prototype", "UI/UX Design"],
     tags: ["Prototyping", "UI/UX design", "Use case documentation", "Fingerprint authentication"],
     contributions: [
